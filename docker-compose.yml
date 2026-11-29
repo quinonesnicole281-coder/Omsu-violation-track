@@ -1,0 +1,25 @@
+services:
+  guardlog:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: guardlog:local
+    ports:
+      - "5000:5000"
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-dev-only-change-me}
+      GUARDLOG_DATA_DIR: /app/data
+    volumes:
+      - guardlog_data:/app/data
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  guardlog_data:
